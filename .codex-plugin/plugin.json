@@ -1,6 +1,6 @@
 {
   "name": "convotokens",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Inspect local Claude Code and Codex transcripts to report tokens consumed inside a session.",
   "author": {
     "name": "Akash Goenka",

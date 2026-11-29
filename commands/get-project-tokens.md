@@ -1,6 +1,6 @@
 ---
 description: Show total token usage across every local session for this project
-allowed-tools: Bash(node:*)
+allowed-tools: "Bash(node:*)"
 argument-hint: "[--engine claude|codex|both] [--json]"
 ---
 

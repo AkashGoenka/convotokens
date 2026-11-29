@@ -1,6 +1,6 @@
 ---
 description: Show tokens consumed inside the current chat, parsed from your local transcript
-allowed-tools: Bash(node:*)
+allowed-tools: "Bash(node:*)"
 argument-hint: "[--open] [--json]"
 ---
 
