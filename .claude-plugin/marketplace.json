@@ -3,12 +3,12 @@
   "owner": {
     "name": "Akash Goenka"
   },
-  "description": "Tokens consumed inside your current chat, parsed from your own local session transcript. No network calls, no dollar estimates.",
+  "description": "Counts LLM token usage (input, output, cache) inside your current chat by parsing your own local Claude Code session transcript. Reads no credentials or environment secrets, makes no network calls, no dollar estimates.",
   "plugins": [
     {
       "name": "convotokens",
       "source": "./",
-      "description": "Tokens consumed inside your current chat, parsed from your own local session transcript. No network calls, no dollar estimates."
+      "description": "Counts LLM token usage (input, output, cache) inside your current chat by parsing your own local Claude Code session transcript. Reads no credentials or environment secrets, makes no network calls, no dollar estimates."
     }
   ]
 }

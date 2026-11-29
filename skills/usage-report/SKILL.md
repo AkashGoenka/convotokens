@@ -14,7 +14,7 @@ dollar costs.
 For Codex usage, run from the repository root:
 
 ```bash
-node scripts/codex-usage.mjs --cwd "$PWD"
+node scripts/codex-usage.mjs
 ```
 
 Use `--session <id>` when the user identifies a specific session, and append
@@ -31,7 +31,7 @@ reports main versus subagent totals and turns.
 For Claude usage, run:
 
 ```bash
-node scripts/usage.mjs --session "$CLAUDE_SESSION_ID" --cwd "$PWD"
+node scripts/usage.mjs --session "${CLAUDE_SESSION_ID}"
 ```
 
 Pass `--json` for structured output or `--open` only when the user explicitly
@@ -45,7 +45,7 @@ To sum usage across every local session tied to this project directory (not
 just the current chat), for either engine:
 
 ```bash
-node scripts/project-usage.mjs --cwd "$PWD"
+node scripts/project-usage.mjs
 ```
 
 Pass `--engine claude` or `--engine codex` to scope to one engine, and
