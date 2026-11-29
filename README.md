@@ -27,7 +27,7 @@ The plugin manifest is [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json),
 From the repository root, the underlying command is:
 
 ```bash
-node scripts/codex-usage.mjs --cwd "$PWD"
+node scripts/codex-usage.mjs
 ```
 
 Useful options:
@@ -37,7 +37,7 @@ Useful options:
 node scripts/codex-usage.mjs --session <session-id>
 
 # Emit machine-readable output
-node scripts/codex-usage.mjs --cwd "$PWD" --json
+node scripts/codex-usage.mjs --json
 ```
 
 Codex writes cumulative `token_count` snapshots, so the latest snapshot in each rollout is authoritative. The command does not sum snapshots, because that would overcount usage. It does count them, though: a turn is one `token_count` update, the same cadence Codex uses to publish each usage snapshot.
@@ -85,7 +85,7 @@ The Claude command streams the local session transcript, deduplicates fragmented
 Both engines can also report usage summed across every local session tied to a project directory, not just the current chat:
 
 ```bash
-node scripts/project-usage.mjs --cwd "$PWD"
+node scripts/project-usage.mjs
 ```
 
 Pass `--engine claude` or `--engine codex` to scope to one engine, and `--json` for structured output. This sums each session's already-folded (main + subagent) total, so multi-session spend on a project is visible without re-reading every transcript by hand.
@@ -140,9 +140,17 @@ scripts/lib/compute-project-usage.mjs   Project-wide summing over resolved sessi
 test/                                    Automated fixtures and tests
 ```
 
-## Privacy and accounting
+## What this plugin reads, runs, and sends
 
-All usage data is read from local transcript files. The tool does not upload transcripts or call an external service. Token totals are usage counts, not billed-dollar amounts.
+"Tokens" here means LLM usage counts (input, output, cache read, cache creation) as recorded in transcripts. They are not API keys, auth tokens, or other credentials.
+
+- **Reads:** your local session transcripts only: `~/.claude/projects/<encoded-project-dir>/*.jsonl` for Claude Code and `~/.codex/sessions/**/*.jsonl` for Codex. Transcripts contain your conversation content; the plugin only extracts usage counts, model names, and session/subagent links from them.
+- **Does not read:** credentials, API keys, auth tokens, environment secrets, or config files. There is no MCP server, no hooks, and no `userConfig`.
+- **Runs:** `node` on the bundled scripts in `scripts/`. The slash commands pass only the current session id, which Claude Code substitutes into the command, and any arguments you type.
+- **Writes:** nothing by default. With `--open`, `/convotokens:get-tokens` writes one HTML report to your system temp directory (`convotokens-report.html`) and opens it with your OS default browser (`open`, `xdg-open`, or `start`).
+- **Sends:** nothing. There are no network calls; no data leaves your machine.
+
+## Accounting
 
 Claude and Codex require different accounting strategies:
 
