@@ -1,7 +1,7 @@
 {
   "name": "convotokens",
   "displayName": "convotokens",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Counts LLM token usage (input, output, cache) inside your current chat by parsing your own local Claude Code session transcript. Reads no credentials or environment secrets, makes no network calls, no dollar estimates.",
   "author": {
     "name": "Akash Goenka",
@@ -9,8 +9,15 @@
   },
   "homepage": "https://github.com/AkashGoenka/convotokens",
   "repository": "https://github.com/AkashGoenka/convotokens",
+  "icon": ".claude-plugin/icon.png",
   "documentationUrl": "https://github.com/AkashGoenka/convotokens#readme",
   "privacyPolicyUrl": "https://github.com/AkashGoenka/convotokens#what-this-plugin-reads-runs-and-sends",
   "license": "MIT",
-  "keywords": ["token-usage", "usage", "context-window", "statusline", "transcript"]
+  "keywords": [
+    "token-usage",
+    "usage",
+    "context-window",
+    "statusline",
+    "transcript"
+  ]
 }
